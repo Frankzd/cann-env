@@ -122,6 +122,43 @@ cann-env/
 
 ---
 
+## 目录说明
+
+### 下载目录 (download-cann)
+
+下载目录用于存放 CANN 安装包（.run 文件），其结构如下：
+
+```
+download-cann/
+├── toolkit/    # 存放 Toolkit 组合包
+└── run/       # 存放子包（可选，用于升级）
+```
+
+#### 下载 Toolkit 组合包
+
+从华为云 OBS 仓库下载：
+
+```bash
+# 创建目录
+mkdir -p download-cann/toolkit download-cann/run
+
+# 进入 toolkit 目录
+cd download-cann/toolkit
+
+# 下载较新的组合包（根据版本选择）
+wget https://mirror-centralrepo.devcloud.cn-north-4.huaweicloud.com/artifactory/cann-run-release/software/master/{选择版本}
+```
+
+#### 单独升级子包
+
+如果需要单独升级某个子包（如 kernel、nnal 等），将 .run 文件放到 `download-cann/run` 目录。
+
+### 安装目录 (install-cann)
+
+安装目录是 CANN 环境的实际安装位置，默认会创建一个以版本号和时间命名的子目录。
+
+---
+
 ## 常见问题
 
 ### Q: 重启后需要重新配置吗？
@@ -136,8 +173,7 @@ bash install.sh
 
 ### Q: 下载目录和安装目录有什么区别？
 
-- **下载目录**: 存放 CANN 安装包（.run 文件）
-- **安装目录**: CANN 实际安装的目标位置
+详见上方 **目录说明** 部分。
 
 ---
 
