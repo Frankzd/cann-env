@@ -1,0 +1,12 @@
+# Local configuration
+config/cann_paths.conf
+config/.cann_selected_env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment specific
+download-cann/
+install-cann/
